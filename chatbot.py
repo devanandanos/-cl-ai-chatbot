@@ -1,44 +1,33 @@
-import streamlit as st
+import random
+from datetime import datetime
 
-# --- Chatbot Logic ---
 def chatbot_response(user_input):
     user_input = user_input.lower()
 
-    if "hello" in user_input or "hi" in user_input:
-        return "Hey there! 👋 How can I help you today?"
-    elif "how are you" in user_input:
-        return "I'm just a bunch of Python code, but I'm doing great! 😄"
+    greetings = ["hi", "hello", "hey", "hola"]
+    jokes = [
+        "Why don’t scientists trust atoms? Because they make up everything!",
+        "Why did the math book look sad? Because it had too many problems.",
+        "Why was the computer cold? It forgot to close its Windows."
+    ]
+
+    if any(word in user_input for word in greetings):
+        return random.choice(["Hello there! 👋", "Hey! How can I help you?", "Hi buddy! 😊"])
+
     elif "your name" in user_input:
-        return "I'm ChatBuddy, your friendly chatbot 🤖"
+        return "I'm BuddyBot, your friendly chatbot 🤖"
+
+    elif "how are you" in user_input:
+        return random.choice(["I'm just a bot, but feeling great!", "Doing awesome, thanks for asking!"])
+
+    elif "time" in user_input:
+        return f"The current time is {datetime.now().strftime('%I:%M %p')} ⏰"
+
     elif "joke" in user_input:
-        return "Why did the computer go to therapy? Because it had a hard drive! 😂"
+        return random.choice(jokes)
+
     elif "bye" in user_input:
-        return "Goodbye! Have an amazing day! 🌟"
+        return "Goodbye! Have a great day! 👋"
+
     else:
-        return "Hmm, I’m not sure how to respond to that yet. Try asking something else!"
-
-# --- Streamlit Interface ---
-st.set_page_config(page_title="ChatBuddy 🤖", page_icon="💬")
-
-st.title("💬 ChatBuddy - Simple Python Chatbot")
-st.write("Chat with me below:")
-
-# Initialize session state for conversation memory
-if "conversation" not in st.session_state:
-    st.session_state.conversation = []
-
-# User input
-user_input = st.text_input("You:", key="input")
-
-if user_input:
-    response = chatbot_response(user_input)
-    st.session_state.conversation.append(("You", user_input))
-    st.session_state.conversation.append(("ChatBuddy", response))
-    st.experimental_rerun()
-
-# Display conversation
-for speaker, text in st.session_state.conversation:
-    if speaker == "You":
-        st.markdown(f"**👤 {speaker}:** {text}")
-    else:
-        st.markdown(f"**🤖 {speaker}:** {text}")
+        return "Hmm... I didn’t quite get that. Try asking me something else 😊"
